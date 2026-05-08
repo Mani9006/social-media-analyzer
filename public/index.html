@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media Content Analyzer</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Social Media Content Analyzer</h1>
+      <p>Comprehensive analytics dashboard for your social media performance</p>
+    </div>
+  </header>
+
+  <nav class="tab-nav">
+    <div class="container">
+      <button class="tab-btn active" data-tab="overview">Overview</button>
+      <button class="tab-btn" data-tab="engagement">Engagement</button>
+      <button class="tab-btn" data-tab="hashtags">Hashtags</button>
+      <button class="tab-btn" data-tab="timing">Timing</button>
+      <button class="tab-btn" data-tab="sentiment">Sentiment</button>
+      <button class="tab-btn" data-tab="competitors">Competitors</button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Overview Tab -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="overview-cards" id="overview-cards"></div>
+        <div class="chart-section">
+          <h2>Engagement Overview</h2>
+          <div class="chart-container" id="engagement-chart"></div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-section half">
+            <h2>Platform Breakdown</h2>
+            <div class="chart-container" id="platform-chart"></div>
+          </div>
+          <div class="chart-section half">
+            <h2>Media Type Breakdown</h2>
+            <div class="chart-container" id="media-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Engagement Tab -->
+      <section id="tab-engagement" class="tab-panel">
+        <div class="chart-section">
+          <h2>Engagement Trend</h2>
+          <div class="chart-container" id="engagement-trend-chart"></div>
+        </div>
+        <div class="chart-section">
+          <h2>Top Performing Posts</h2>
+          <div class="table-container" id="top-posts-table"></div>
+        </div>
+      </section>
+
+      <!-- Hashtags Tab -->
+      <section id="tab-hashtags" class="tab-panel">
+        <div class="chart-row">
+          <div class="chart-section half">
+            <h2>Trending Hashtags</h2>
+            <div class="chart-container" id="trending-hashtags"></div>
+          </div>
+          <div class="chart-section half">
+            <h2>Best Performing Hashtags</h2>
+            <div class="chart-container" id="best-hashtags"></div>
+          </div>
+        </div>
+        <div class="chart-section">
+          <h2>Recommended Hashtags</h2>
+          <div class="chart-container" id="recommended-hashtags"></div>
+        </div>
+        <div class="chart-section">
+          <h2>Top Combinations</h2>
+          <div class="table-container" id="hashtag-combinations"></div>
+        </div>
+      </section>
+
+      <!-- Timing Tab -->
+      <section id="tab-timing" class="tab-panel">
+        <div class="chart-section">
+          <h2>Engagement Heatmap (Day x Hour)</h2>
+          <div class="chart-container" id="timing-heatmap"></div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-section half">
+            <h2>Best Days</h2>
+            <div class="chart-container" id="best-days"></div>
+          </div>
+          <div class="chart-section half">
+            <h2>Best Hours</h2>
+            <div class="chart-container" id="best-hours"></div>
+          </div>
+        </div>
+        <div class="chart-section">
+          <h2>Timing Insights</h2>
+          <div class="insights-list" id="timing-insights"></div>
+        </div>
+      </section>
+
+      <!-- Sentiment Tab -->
+      <section id="tab-sentiment" class="tab-panel">
+        <div class="chart-row">
+          <div class="chart-section half">
+            <h2>Sentiment Distribution</h2>
+            <div class="chart-container" id="sentiment-distribution"></div>
+          </div>
+          <div class="chart-section half">
+            <h2>Sentiment Trend</h2>
+            <div class="chart-container" id="sentiment-trend"></div>
+          </div>
+        </div>
+        <div class="chart-section">
+          <h2>Top Comments</h2>
+          <div class="chart-row">
+            <div class="half">
+              <h3>Most Positive</h3>
+              <div class="comments-list" id="top-positive"></div>
+            </div>
+            <div class="half">
+              <h3>Most Negative</h3>
+              <div class="comments-list" id="top-negative"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Competitors Tab -->
+      <section id="tab-competitors" class="tab-panel">
+        <div class="overview-cards" id="competitor-cards"></div>
+        <div class="chart-section">
+          <h2>Competitor Comparison</h2>
+          <div class="table-container" id="competitor-table"></div>
+        </div>
+        <div class="chart-section">
+          <h2>Competitive Insights</h2>
+          <div class="insights-list" id="competitor-insights"></div>
+        </div>
+        <div class="chart-section">
+          <h2>Recommendations</h2>
+          <div class="insights-list" id="competitor-recommendations"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Social Media Content Analyzer &mdash; Built with Node.js &amp; Express</p>
+    </div>
+  </footer>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "name": "social-media-content-analyzer",
+  "version": "1.0.0",
+  "description": "A comprehensive Node.js CLI tool and web dashboard for analyzing social media post performance, engagement rates, hashtag trends, sentiment, and optimal posting times.",
+  "main": "src/cli.js",
+  "bin": {
+    "sma": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "cli": "node src/cli.js",
+    "test": "jest --verbose",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/ tests/",
+    "lint:fix": "eslint src/ tests/ --fix",
+    "generate-data": "node -e \"require('./src/dataGenerator').generateAndSave(100)\"",
+    "simulate-commits": "node simulate_commits.js"
+  },
+  "keywords": [
+    "social-media",
+    "analytics",
+    "engagement",
+    "hashtag",
+    "sentiment-analysis",
+    "cli",
+    "dashboard",
+    "nodejs"
+  ],
+  "author": "Mani <myfamily9006@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "eslint": "^8.57.0",
+    "supertest": "^6.3.3"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/**/*.js"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/cli.js",
+      "!src/server.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 50,
+        "functions": 50,
+        "lines": 50,
+        "statements": 50
+      }
+    }
+  }
+}

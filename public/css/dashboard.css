@@ -1,0 +1,675 @@
+/**
+ * dashboard.css — Dashboard Styles
+ *
+ * Responsive CSS Grid layout with CSS custom properties,
+ * card-based components, and chart styling.
+ */
+
+/* ------------------------------------------------------------------
+ * CSS Custom Properties
+ * ------------------------------------------------------------------ */
+
+:root {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-surface-light: #334155;
+  --color-border: #475569;
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-primary: #38bdf8;
+  --color-primary-dark: #0ea5e9;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #a78bfa;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', 'Consolas', monospace;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.4);
+  --transition: 0.2s ease;
+}
+
+/* ------------------------------------------------------------------
+ * Reset & Base
+ * ------------------------------------------------------------------ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ------------------------------------------------------------------
+ * Layout
+ * ------------------------------------------------------------------ */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.site-header {
+  background: linear-gradient(135deg, var(--color-surface) 0%, #1a103c 100%);
+  border-bottom: 1px solid var(--color-border);
+  padding: 2rem 0;
+}
+
+.site-header h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-info));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.site-header p {
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.tab-nav {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tab-nav .container {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: var(--transition);
+}
+
+.tab-btn:hover {
+  color: var(--color-text);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.tab-btn.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.main-content {
+  padding: 2rem 0 3rem;
+  min-height: calc(100vh - 200px);
+}
+
+/* ------------------------------------------------------------------
+ * Tab Panels
+ * ------------------------------------------------------------------ */
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------------
+ * Overview Cards
+ * ------------------------------------------------------------------ */
+
+.overview-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  transition: var(--transition);
+}
+
+.card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.card-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.card-value.positive { color: var(--color-success); }
+.card-value.warning { color: var(--color-warning); }
+.card-value.danger { color: var(--color-danger); }
+.card-value.primary { color: var(--color-primary); }
+
+/* ------------------------------------------------------------------
+ * Chart Sections
+ * ------------------------------------------------------------------ */
+
+.chart-section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.chart-section h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--color-text);
+}
+
+.chart-section h3 {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.chart-row .chart-section,
+.chart-row .half {
+  margin-bottom: 0;
+}
+
+.chart-row .half {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+.chart-container {
+  min-height: 200px;
+  position: relative;
+}
+
+/* ------------------------------------------------------------------
+ * SVG Charts
+ * ------------------------------------------------------------------ */
+
+.chart-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 180px;
+  padding: 0.5rem 0;
+}
+
+.chart-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.chart-bar-fill {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.4s ease;
+  min-height: 2px;
+  position: relative;
+}
+
+.chart-bar-fill:hover {
+  filter: brightness(1.2);
+}
+
+.chart-bar-label {
+  font-size: 0.625rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.chart-bar-value {
+  font-size: 0.6875rem;
+  color: var(--color-text);
+  text-align: center;
+}
+
+/* Horizontal bar */
+.chart-hbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chart-hbar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.chart-hbar-label {
+  min-width: 100px;
+  font-size: 0.8125rem;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart-hbar-track {
+  flex: 1;
+  height: 24px;
+  background-color: var(--color-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+}
+
+.chart-hbar-fill {
+  height: 100%;
+  border-radius: var(--radius);
+  transition: width 0.5s ease;
+  display: flex;
+  align-items: center;
+  padding-right: 8px;
+  justify-content: flex-end;
+}
+
+.chart-hbar-fill span {
+  font-size: 0.6875rem;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* Pie chart */
+.chart-pie {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.chart-pie-svg {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+}
+
+.chart-pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chart-pie-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.chart-pie-legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* Heatmap */
+.heatmap {
+  display: grid;
+  gap: 2px;
+}
+
+.heatmap-header {
+  display: grid;
+  grid-template-columns: 80px repeat(24, 1fr);
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.heatmap-header-cell {
+  font-size: 0.5625rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: 2px 0;
+}
+
+.heatmap-row {
+  display: grid;
+  grid-template-columns: 80px repeat(24, 1fr);
+  gap: 2px;
+  align-items: center;
+}
+
+.heatmap-label {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  text-align: right;
+  padding-right: 8px;
+}
+
+.heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.3);
+  z-index: 10;
+  border: 1px solid var(--color-text);
+}
+
+.heatmap-cell::after {
+  content: attr(data-value);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-surface-light);
+  color: var(--color-text);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.625rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition);
+  z-index: 20;
+}
+
+.heatmap-cell:hover::after {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------
+ * Tables
+ * ------------------------------------------------------------------ */
+
+.table-container {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.data-table thead th {
+  text-align: left;
+  padding: 0.625rem 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  color: var(--color-text);
+}
+
+.data-table tbody tr:hover td {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.data-table .rank {
+  font-weight: 600;
+  color: var(--color-primary);
+  text-align: center;
+  width: 40px;
+}
+
+.data-table .number {
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+/* ------------------------------------------------------------------
+ * Insights & Lists
+ * ------------------------------------------------------------------ */
+
+.insights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.insight-item {
+  padding: 0.75rem 1rem;
+  background-color: var(--color-bg);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.insight-item.success { border-left-color: var(--color-success); }
+.insight-item.warning { border-left-color: var(--color-warning); }
+.insight-item.danger { border-left-color: var(--color-danger); }
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.comment-item {
+  padding: 0.75rem;
+  background-color: var(--color-bg);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+}
+
+.comment-item .comment-text {
+  color: var(--color-text);
+  font-style: italic;
+  margin-bottom: 0.25rem;
+}
+
+.comment-item .comment-meta {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.comment-item .comment-confidence {
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+}
+
+.comment-confidence.positive { color: var(--color-success); }
+.comment-confidence.negative { color: var(--color-danger); }
+
+/* ------------------------------------------------------------------
+ * Hashtag Tags
+ * ------------------------------------------------------------------ */
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag-item {
+  padding: 0.375rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: var(--transition);
+}
+
+.tag-item:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: scale(1.05);
+}
+
+.tag-item .tag-count {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  margin-left: 4px;
+}
+
+/* ------------------------------------------------------------------
+ * Loading State
+ * ------------------------------------------------------------------ */
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.loading::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  margin-left: 0.75rem;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ------------------------------------------------------------------
+ * Footer
+ * ------------------------------------------------------------------ */
+
+.site-footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: 1.5rem 0;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+/* ------------------------------------------------------------------
+ * Responsive
+ * ------------------------------------------------------------------ */
+
+@media (max-width: 768px) {
+  .chart-row {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-cards {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  .chart-pie {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .heatmap-header-cell {
+    font-size: 0.5rem;
+  }
+
+  .heatmap-label {
+    font-size: 0.5625rem;
+    min-width: 50px;
+  }
+
+  .site-header h1 {
+    font-size: 1.375rem;
+  }
+
+  .card-value {
+    font-size: 1.375rem;
+  }
+
+  .tab-btn {
+    padding: 0.75rem 0.875rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Utility
+ * ------------------------------------------------------------------ */
+
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.error-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-danger);
+  font-size: 0.875rem;
+}
