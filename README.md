@@ -231,6 +231,20 @@ npm run test:coverage
 
 <!-- showcase:start -->
 
+## Research Report
+
+**Engagement and Influence Metrics on Social Media Posts**
+
+_An empirical study of micro-influence dynamics over the Reddit Pushshift submissions corpus_
+
+A self-contained research-grade report (Abstract, Introduction, Research Problem, Research Questions, Literature Review, Research Method, Data Description, Analysis, Discussion, Conclusion, Future Work, References) is published with this repository.
+
+[Read the full report (PDF)](docs/research_report.pdf)
+
+**Keywords:** social media analytics, engagement, influence, virality, Pushshift
+
+![Research metrics](docs/research_metrics.png)
+
 ## Architecture
 
 ```mermaid
