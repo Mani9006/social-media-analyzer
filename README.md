@@ -226,3 +226,37 @@ npm run test:coverage
 ## License
 
 [MIT](LICENSE) © 2024 Social Media Content Analyzer
+
+---
+
+<!-- showcase:start -->
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Posts Input] --> B[Engagement Analyzer]
+    B --> C1[Reach Metrics]
+    B --> C2[Sentiment]
+    B --> C3[Hashtag Trends]
+    C1 & C2 & C3 --> D[Insights Report]
+    D --> E[Visualization]
+```
+
+## Test Results
+
+![Test results](docs/test_results.png)
+
+**96 passing**, **0 failing**, **0 skipped** (total 96, framework: Jest)
+
+## References & Further Reading
+
+- Cha, M. et al. (2010). *Measuring User Influence in Twitter: The Million Follower Fallacy.* ICWSM-10. [↗](https://ojs.aaai.org/index.php/ICWSM/article/view/14033)
+
+## Author
+
+**Manikanta Reddy Mandadhi** — Senior Data Scientist (RAG / Agentic AI)
+
+GitHub: [@Mani9006](https://github.com/Mani9006/social-media-analyzer) · LinkedIn: [reddy1999](https://www.linkedin.com/in/reddy1999) · Portfolio: [manikantabio.com](https://www.manikantabio.com)
+
+<!-- showcase:end -->
